@@ -20,6 +20,8 @@ export interface BuildIcsOptions {
   startDate: string
   weeks: number
   calendarName: string
+  /** Minutes before the start. 0 means at start time; omit or -1 for no alarm. */
+  reminderMinutes?: number | null
 }
 
 export interface BuiltIcs {
@@ -472,6 +474,23 @@ export function buildIcs(
   const uidBase = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`
   const calendarName = escapeText(options.calendarName.trim() || 'Timetable')
 
+  const reminderValue = options.reminderMinutes
+  const reminderMinutes =
+    typeof reminderValue === 'number' && Number.isFinite(reminderValue) && reminderValue >= 0
+      ? Math.min(10080, Math.floor(reminderValue))
+      : null
+
+  const reminderTrigger =
+    reminderMinutes === null
+      ? null
+      : reminderMinutes === 0
+        ? 'PT0M'
+        : reminderMinutes % 1440 === 0
+          ? `-P${reminderMinutes / 1440}D`
+          : reminderMinutes % 60 === 0
+            ? `-PT${reminderMinutes / 60}H`
+            : `-PT${reminderMinutes}M`
+
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -497,6 +516,15 @@ export function buildIcs(
     )
     if (weeks > 1) {
       lines.push(`RRULE:FREQ=WEEKLY;BYDAY=${WEEKDAY_CODES[event.weekday]};COUNT=${weeks}`)
+    }
+    if (reminderTrigger) {
+      lines.push(
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${escapeText(event.title)}`,
+        `TRIGGER:${reminderTrigger}`,
+        'END:VALARM'
+      )
     }
     lines.push('END:VEVENT')
   })

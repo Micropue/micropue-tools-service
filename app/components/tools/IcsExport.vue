@@ -23,7 +23,20 @@ const importedName = ref('')
 const startDate = ref('')
 const weeks = ref(16)
 const calendarName = ref(locale.value === 'zh' ? '课程表' : 'Timetable')
+const reminder = ref(10)
 const fileError = ref('')
+
+const reminderOptions = [
+  { label: 'No reminder', value: -1 },
+  { label: 'At start time', value: 0 },
+  { label: '5 minutes before', value: 5 },
+  { label: '10 minutes before', value: 10 },
+  { label: '15 minutes before', value: 15 },
+  { label: '30 minutes before', value: 30 },
+  { label: '1 hour before', value: 60 },
+  { label: '2 hours before', value: 120 },
+  { label: '1 day before', value: 1440 }
+]
 
 onMounted(() => {
   startDate.value = mondayOfThisWeek()
@@ -37,7 +50,8 @@ const built = computed(() => {
   return buildIcs(value.events, {
     startDate: startDate.value,
     weeks: weeks.value,
-    calendarName: calendarName.value
+    calendarName: calendarName.value,
+    reminderMinutes: reminder.value
   })
 })
 
@@ -165,6 +179,16 @@ function download() {
         <span class="tool-label">Calendar name</span>
         <InputText v-model="calendarName" size="small" placeholder="Timetable" />
       </div>
+      <div class="ics-field">
+        <span class="tool-label">Reminder</span>
+        <Select
+          v-model="reminder"
+          :options="reminderOptions"
+          option-label="label"
+          option-value="value"
+          size="small"
+        />
+      </div>
     </div>
 
     <p v-if="built?.ok" class="tool-hint">
@@ -189,6 +213,7 @@ function download() {
     <div class="ics-hints">
       <p class="tool-hint">Empty cells are skipped. Multiple lines inside one cell become separate items.</p>
       <p class="tool-hint">Times are written as floating local time, so 10:35 stays 10:35 on any device. Repeating events use a weekly rule.</p>
+      <p class="tool-hint">Reminders are written into the ICS as VALARM entries; the calendar app that imports the file delivers them.</p>
       <p class="tool-hint">The start date is aligned to the Monday of its week. Change the number of weeks to match the term.</p>
     </div>
   </div>
@@ -222,7 +247,8 @@ function download() {
 }
 
 .ics-field :deep(.p-inputtext),
-.ics-field :deep(.p-inputnumber) {
+.ics-field :deep(.p-inputnumber),
+.ics-field :deep(.p-select) {
   width: 100%;
 }
 

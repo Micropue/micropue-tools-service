@@ -5,6 +5,8 @@ export interface NikonSoftOptions {
   softFocus: number
   /** Strength of the highlight glow, 0-1. */
   bloom: number
+  /** Multiplier for the bloom pass, roughly 0.5-3. */
+  bloomBoost: number
   /** Warm channel balance, 0-1. */
   warmth: number
   /** Contrast reduction and shadow lift, 0-1. */
@@ -14,7 +16,8 @@ export interface NikonSoftOptions {
 export const NIKON_SOFT_DEFAULTS: NikonSoftOptions = {
   intensity: 0.72,
   softFocus: 0.58,
-  bloom: 0.36,
+  bloom: 0.45,
+  bloomBoost: 2,
   warmth: 0.26,
   lowContrast: 0.44
 }
@@ -141,10 +144,11 @@ function extractHighlights(source: HTMLCanvasElement, threshold: number): HTMLCa
       data[index + 2] = 0
     } else {
       weight = Math.min(1, weight)
-      weight *= weight
-      data[index] = Math.round(red * weight)
-      data[index + 1] = Math.round(green * weight)
-      data[index + 2] = Math.round(blue * weight)
+      weight = Math.pow(weight, 1.5)
+      const lift = 32 * weight * weight
+      data[index] = Math.min(255, Math.round(red * weight + lift))
+      data[index + 1] = Math.min(255, Math.round(green * weight + lift))
+      data[index + 2] = Math.min(255, Math.round(blue * weight + lift))
     }
     data[index + 3] = alpha
   }
@@ -222,13 +226,19 @@ export function renderNikonSoft(
   }
 
   if (clamp01(options.bloom) > 0.001) {
-    const highlights = extractHighlights(base, 0.72)
+    const highlights = extractHighlights(base, 0.62)
     const bloomScale = Math.min(1, MAX_HIGHLIGHT_EDGE / Math.max(base.width, base.height))
-    const bloomRadius = Math.max(1, shortEdge * 0.03 * bloomScale)
+    const bloomRadius = Math.max(1, shortEdge * 0.045 * bloomScale)
     const glow = blurCanvas(highlights, bloomRadius)
+    const boost = Math.min(3, Math.max(0.25, Number.isFinite(options.bloomBoost) ? options.bloomBoost : 1))
+    let remaining = clamp01(options.bloom) * 0.95 * boost
     resultContext.globalCompositeOperation = 'screen'
-    resultContext.globalAlpha = clamp01(options.bloom) * 0.78
-    resultContext.drawImage(glow, 0, 0, result.width, result.height)
+    for (let pass = 0; pass < 3 && remaining > 0.001; pass++) {
+      const alpha = Math.min(1, remaining)
+      resultContext.globalAlpha = alpha
+      resultContext.drawImage(glow, 0, 0, result.width, result.height)
+      remaining -= alpha
+    }
     resultContext.globalAlpha = 1
     resultContext.globalCompositeOperation = 'source-over'
     releaseCanvas(highlights)

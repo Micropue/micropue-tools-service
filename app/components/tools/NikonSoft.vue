@@ -12,6 +12,7 @@ const format = ref<'png' | 'jpeg'>('png')
 const intensity = ref(Math.round(NIKON_SOFT_DEFAULTS.intensity * 100))
 const softFocus = ref(Math.round(NIKON_SOFT_DEFAULTS.softFocus * 100))
 const bloom = ref(Math.round(NIKON_SOFT_DEFAULTS.bloom * 100))
+const bloomBoost = ref(Math.round(NIKON_SOFT_DEFAULTS.bloomBoost * 100))
 const warmth = ref(Math.round(NIKON_SOFT_DEFAULTS.warmth * 100))
 const lowContrast = ref(Math.round(NIKON_SOFT_DEFAULTS.lowContrast * 100))
 
@@ -23,6 +24,7 @@ const options = computed(() => ({
   intensity: intensity.value / 100,
   softFocus: softFocus.value / 100,
   bloom: bloom.value / 100,
+  bloomBoost: bloomBoost.value / 100,
   warmth: warmth.value / 100,
   lowContrast: lowContrast.value / 100
 }))
@@ -78,7 +80,7 @@ function schedulePreview() {
   })
 }
 
-watch([intensity, softFocus, bloom, warmth, lowContrast, showOriginal], schedulePreview)
+watch([intensity, softFocus, bloom, bloomBoost, warmth, lowContrast, showOriginal], schedulePreview)
 onBeforeUnmount(() => {
   if (frame) cancelAnimationFrame(frame)
 })
@@ -94,6 +96,7 @@ function reset() {
   intensity.value = Math.round(NIKON_SOFT_DEFAULTS.intensity * 100)
   softFocus.value = Math.round(NIKON_SOFT_DEFAULTS.softFocus * 100)
   bloom.value = Math.round(NIKON_SOFT_DEFAULTS.bloom * 100)
+  bloomBoost.value = Math.round(NIKON_SOFT_DEFAULTS.bloomBoost * 100)
   warmth.value = Math.round(NIKON_SOFT_DEFAULTS.warmth * 100)
   lowContrast.value = Math.round(NIKON_SOFT_DEFAULTS.lowContrast * 100)
   showOriginal.value = false
@@ -189,6 +192,10 @@ async function exportImage() {
           <div class="soft-control">
             <div class="soft-control-head"><span class="tool-label">Bloom</span><b>{{ bloom }}%</b></div>
             <input v-model.number="bloom" type="range" min="0" max="100" step="1" />
+            <div class="soft-control-head soft-subhead">
+              <span class="tool-label">Glow boost</span><b>{{ bloomBoost }}%</b>
+            </div>
+            <input v-model.number="bloomBoost" type="range" min="50" max="300" step="5" />
           </div>
           <div class="soft-control">
             <div class="soft-control-head"><span class="tool-label">Warmth</span><b>{{ warmth }}%</b></div>
@@ -282,6 +289,14 @@ async function exportImage() {
   font-weight: 600;
   color: var(--p-text-color);
   font-variant-numeric: tabular-nums;
+}
+
+.soft-subhead {
+  margin-top: 0.55rem;
+}
+
+.soft-subhead .tool-label {
+  font-size: 0.64rem;
 }
 
 .soft-control input[type='range'] {
