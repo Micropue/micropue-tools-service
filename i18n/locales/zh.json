@@ -129,9 +129,15 @@
     "strengthMedium": "中等",
     "strengthWeak": "弱",
     "generatedLocally": "使用 crypto.getRandomValues() 在本地生成。",
-    "layer": "图层 {n}"
+    "layer": "图层 {n}",
+    "compressPdf": "压缩 PDF",
+    "downloadPdf": "下载 PDF",
+    "cancel": "取消"
   },
   "categories": {
+    "10": "设计",
+    "11": "安全",
+    "12": "PDF",
     "01": "文本",
     "02": "开发者",
     "03": "图片",
@@ -140,9 +146,7 @@
     "06": "二维码与条码",
     "07": "文件",
     "08": "浏览器",
-    "09": "时间",
-    "10": "设计",
-    "11": "安全"
+    "09": "时间"
   },
   "home": {
     "tagline1": "为日常工作准备的小而锋利的工具。",
@@ -256,7 +260,8 @@
     "password-strength": "密码强度",
     "random-string": "随机字符串",
     "token-generator": "随机令牌",
-    "wheel-lottery": "大转盘抽奖"
+    "wheel-lottery": "大转盘抽奖",
+    "pdf-compress": "PDF 压缩"
   },
   "toolDescriptions": {
     "case-converter": "大写、小写、标题格式和句首大写，实时转换。",
@@ -366,7 +371,8 @@
     "password-strength": "本地估算强度，不上传密码。",
     "random-string": "自定义字符集和长度，可选安全随机数。",
     "token-generator": "生成一次性本地随机令牌，不提供认证服务。",
-    "wheel-lottery": "一行一个内容，转动彩色转盘随机抽取一项。"
+    "wheel-lottery": "一行一个内容，转动彩色转盘随机抽取一项。",
+    "pdf-compress": "压缩 PDF 内嵌图片来减小体积，文字和矢量内容保持清晰。"
   },
   "wheel": {
     "entries": "抽奖内容",

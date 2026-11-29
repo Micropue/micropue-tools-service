@@ -49,7 +49,8 @@ const categoryIcons: Record<string, string> = {
   '08': 'pi pi-globe',
   '09': 'pi pi-clock',
   '10': 'pi pi-palette',
-  '11': 'pi pi-lock'
+  '11': 'pi pi-lock',
+  '12': 'pi pi-file-pdf'
 }
 
 const modules = import.meta.glob('../../components/tools/*.vue')

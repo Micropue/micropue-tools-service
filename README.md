@@ -3,13 +3,15 @@
 [micropue 工具箱](https://tools.micropue.com.cn) 的站点源码：Nuxt 4 + PrimeVue 4，黑白（Noir）主题、多语言、右侧纵向导航。
 
 > 部署相关的服务器地址、进程与 Nginx 配置放在本地 `DEPLOY.md`（已在 `.gitignore` 中，不随仓库推送）。
+>
+> 更新记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
 ## 技术栈
 
 - **Nuxt 4.6** / Vue 3.5 / vue-router 5
 - **PrimeVue 4.5** + `@primevue/nuxt-module`，主题基于 `@primeuix/themes`（Aura → Noir）
 - **@nuxtjs/i18n 10**：英语 / 中文 / 日语 / 俄语
-- **工具依赖**：js-yaml、js-beautify、terser、marked、DOMPurify、qrcode-generator、jsQR、JsBarcode、fflate、exifr
+- **工具依赖**：js-yaml、js-beautify、terser、marked、DOMPurify、qrcode-generator、jsQR、JsBarcode、fflate、exifr、pdf-lib
 - **ogl**（WebGL）：FlexCarousel、RippleDistortion
 - **GSAP 3.15 + SplitText**：首页标题逐词遮罩动画
 - **SCSS**（sass-embedded）
@@ -20,11 +22,11 @@
 - **首页**：FlexCarousel 照片背景（自动轮播、随机图、鼠标跟随透镜）+ 左下角 TOOLS 文案（SplitText `mask: "words"` 逐词升起）+ 字体就绪前的全屏加载蒙层。
 - **性能模式**：开关写入 cookie `micropue-perf`，关闭后卸载照片墙（释放 WebGL），刷新保持。
 - **多语言**：`/` 默认英文，`/zh`、`/ja`、`/ru`；语言选择写入 cookie `micropue-locale`，再次访问 `/` 会回到上次语言。工具名称、描述和分类均已翻译。
-- **工具索引**：`/tools` 以分类卡片网格展示全部 108 个工具，支持分类筛选；`/tools/<slug>` 为具体工具页，左侧分类列表、右侧工具界面，右上角有搜索框。
+- **工具索引**：`/tools` 以分类卡片网格展示全部 109 个工具，支持分类筛选；`/tools/<slug>` 为具体工具页，左侧分类列表、右侧工具界面，右上角有搜索框。
 - **搜索**：支持按 `/` 或点击搜索框内的斜杠图标聚焦；搜索会同时匹配中、英、日、俄四种语言的工具名称和描述。
-- **已实现工具**：文本、开发、图片、单位转换、数学、二维码/条码、文件、浏览器、时间、设计、安全共 108 个，全部在浏览器本地运行。图片/二维码/文件类使用 Canvas、Web Crypto、jsQR、JsBarcode、fflate、exifr 等浏览器端库。
+- **已实现工具**：文本、开发、图片、单位转换、数学、二维码/条码、文件、浏览器、时间、设计、安全、PDF 共 109 个，全部在浏览器本地运行。图片/二维码/文件类使用 Canvas、Web Crypto、jsQR、JsBarcode、fflate、exifr 等浏览器端库；PDF 压缩器用 pdf-lib 重采样内嵌图片，文字和矢量内容保持不变。
 - **国际化的工具文案**：四个语言文件都包含 `categories`、`toolNames`、`toolDescriptions`；工具界面中的通用操作（复制、清空、下载、生成）走 i18n，工具专属参数标签暂为英文。
-- **SEO**：每个工具页有独立 title/description/canonical/hreflang（标题与描述按语言本地化）；`/sitemap.xml` 覆盖 4 种语言 × 110 个页面（440 条 URL），`robots.txt` 指向 sitemap。
+- **SEO**：每个工具页有独立 title/description/canonical/hreflang（标题与描述按语言本地化）；`/sitemap.xml` 覆盖 4 种语言 × 111 个页面（444 条 URL），`robots.txt` 指向 sitemap。
 - **错误页**：`app/error.vue` 统一处理所有 HTTP 错误码。
 - **黑白主题**：`app/assets/themes/noir.ts`，跟随系统深浅色。
 
@@ -38,7 +40,7 @@ app/
   pages/index.vue             # 首页（照片墙背景 + TOOLS 文案）
   pages/tools/[[slug]].vue    # 工具页（左列表 + 右使用区）
   components/
-    tools/                    # 108 个工具界面 + 共享控件（QrCanvas、UnitConverter 等）
+    tools/                    # 109 个工具界面 + 共享控件（QrCanvas、UnitConverter 等）
     FlexCarousel.vue          # 照片墙（Vue Bits 组件，Tailwind 已改为本地 CSS）
     RippleDistortion.vue      # 水波纹（当前未使用，保留）
     ToolStack.client.vue      # 工具卡片栈（当前未使用，保留）
@@ -55,7 +57,7 @@ app/
   utils/locale.ts             # 语言 cookie
   data/tools.ts               # 工具目录
   data/reference.ts           # 浏览器类速查表数据
-  utils/                      # 文件、图片、随机数、表达式、差分等共享工具
+  utils/                      # 文件、图片、随机数、表达式、差分、PDF 压缩等共享工具
   composables/useToolText.ts  # 工具名称/描述的多语言回退
 i18n/locales/{en,zh,ja,ru}.json # 界面文案 + 分类 + 工具名称/描述译文
 server/api/github/star.get.ts # GitHub 星数（1 小时缓存）

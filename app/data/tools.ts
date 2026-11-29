@@ -24,7 +24,8 @@ export const categories: ToolCategory[] = [
   { code: '08', name: 'Browser' },
   { code: '09', name: 'Time' },
   { code: '10', name: 'Design' },
-  { code: '11', name: 'Security' }
+  { code: '11', name: 'Security' },
+  { code: '12', name: 'PDF' }
 ]
 
 export const tools: Tool[] = [
@@ -156,7 +157,10 @@ export const tools: Tool[] = [
   { slug: 'password-generator', name: 'Password Generator', description: 'Cryptographically secure passwords with character options.', category: '11', component: 'PasswordTool' },
   { slug: 'password-strength', name: 'Password Strength', description: 'Local strength estimate; nothing is uploaded.', component: 'PasswordStrength', category: '11' },
   { slug: 'random-string', name: 'Random String', description: 'Custom charset and length, with secure randomness.', component: 'RandomString', category: '11' },
-  { slug: 'token-generator', name: 'Random Token', description: 'One-off local tokens; not an authentication service.', component: 'TokenGenerator', category: '11' }
+  { slug: 'token-generator', name: 'Random Token', description: 'One-off local tokens; not an authentication service.', component: 'TokenGenerator', category: '11' },
+
+  // 12 PDF
+  { slug: 'pdf-compress', name: 'PDF Compressor', description: 'Shrink PDFs by resampling embedded images. Text and vectors stay sharp.', component: 'PdfCompress', category: '12' }
 ]
 
 export const readyTools = tools.filter(tool => tool.component)

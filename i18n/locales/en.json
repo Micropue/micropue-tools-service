@@ -78,6 +78,9 @@
     "layer": "Layer {n}"
   },
   "categories": {
+    "10": "Design",
+    "11": "Security",
+    "12": "PDF",
     "01": "Text",
     "02": "Developer",
     "03": "Image",
@@ -86,9 +89,7 @@
     "06": "QR & Barcode",
     "07": "Files",
     "08": "Browser",
-    "09": "Time",
-    "10": "Design",
-    "11": "Security"
+    "09": "Time"
   },
   "home": {
     "tagline1": "Small, sharp tools for everyday work.",
