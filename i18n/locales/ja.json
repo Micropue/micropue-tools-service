@@ -203,7 +203,9 @@
     "random-string": "ランダム文字列",
     "token-generator": "ランダムトークン",
     "wheel-lottery": "ルーレット抽選",
-    "pdf-compress": "PDF 圧縮"
+    "pdf-compress": "PDF 圧縮",
+    "timetable-ics": "時間割を ICS に",
+    "nikon-soft": "Nikon Soft フィルター"
   },
   "toolDescriptions": {
     "case-converter": "大文字、小文字、タイトルケース、文頭大文字にリアルタイム変換。",
@@ -314,7 +316,9 @@
     "random-string": "文字セットと長さを指定。安全な乱数にも対応。",
     "token-generator": "ローカルで一度限りのランダムトークンを生成。認証サービスではありません。",
     "wheel-lottery": "1行に1項目。カラフルなルーレットを回してランダムに選びます。",
-    "pdf-compress": "埋め込み画像を再圧縮して PDF を軽くします。文字とベクターはそのまま。"
+    "pdf-compress": "埋め込み画像を再圧縮して PDF を軽くします。文字とベクターはそのまま。",
+    "timetable-ics": "曜日付きの時間割を Apple カレンダー用の .ics ファイルに書き出します。",
+    "nikon-soft": "ニコン風のソフトフォーカス。ブルーム、暖色、低コントラストを組み合わせます。"
   },
   "wheel": {
     "entries": "抽選内容",

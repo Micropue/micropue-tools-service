@@ -132,7 +132,9 @@
     "layer": "图层 {n}",
     "compressPdf": "压缩 PDF",
     "downloadPdf": "下载 PDF",
-    "cancel": "取消"
+    "cancel": "取消",
+    "loadExample": "载入示例",
+    "downloadIcs": "下载 ICS"
   },
   "categories": {
     "10": "设计",
@@ -261,7 +263,9 @@
     "random-string": "随机字符串",
     "token-generator": "随机令牌",
     "wheel-lottery": "大转盘抽奖",
-    "pdf-compress": "PDF 压缩"
+    "pdf-compress": "PDF 压缩",
+    "timetable-ics": "课表转 ICS",
+    "nikon-soft": "Nikon Soft 柔和滤镜"
   },
   "toolDescriptions": {
     "case-converter": "大写、小写、标题格式和句首大写，实时转换。",
@@ -372,7 +376,9 @@
     "random-string": "自定义字符集和长度，可选安全随机数。",
     "token-generator": "生成一次性本地随机令牌，不提供认证服务。",
     "wheel-lottery": "一行一个内容，转动彩色转盘随机抽取一项。",
-    "pdf-compress": "压缩 PDF 内嵌图片来减小体积，文字和矢量内容保持清晰。"
+    "pdf-compress": "压缩 PDF 内嵌图片来减小体积，文字和矢量内容保持清晰。",
+    "timetable-ics": "把带星期表头的课表导出为 Apple 日历 .ics 文件。",
+    "nikon-soft": "模拟尼康「柔和」滤镜：柔焦、高光晕染、暖色和低对比。"
   },
   "wheel": {
     "entries": "抽奖内容",

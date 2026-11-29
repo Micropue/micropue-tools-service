@@ -74,6 +74,7 @@ export const tools: Tool[] = [
   { slug: 'image-info', name: 'Image Info', description: 'File name, format, dimensions and size; EXIF when readable.', component: 'ImageInfo', category: '03' },
   { slug: 'image-stitch', name: 'Image Stitch', description: 'Join multiple images horizontally or vertically.', component: 'ImageStitch', category: '03' },
   { slug: 'image-blur', name: 'Image Blur', description: 'Blur or pixelate an image and download the result.', component: 'ImageBlur', category: '03' },
+  { slug: 'nikon-soft', name: 'Nikon Soft Filter', description: 'Nikon-style soft focus with bloom, warm tone and low contrast.', component: 'NikonSoft', category: '03' },
 
   // 04 Convert
   { slug: 'radix-converter', name: 'Radix Converter', description: 'Binary, octal, decimal and hexadecimal conversion.', component: 'RadixConverter', category: '04' },
@@ -143,6 +144,7 @@ export const tools: Tool[] = [
   { slug: 'fullscreen-clock', name: 'Fullscreen Clock', description: 'Large clock for a second screen.', component: 'FullscreenClock', category: '09' },
   { slug: 'alarm', name: 'Alarm', description: 'Browser alarm; timers may not fire when the page is closed.', component: 'AlarmTool', category: '09' },
   { slug: 'work-duration', name: 'Work Duration', description: 'Total work or study time calculator.', component: 'WorkDuration', category: '09' },
+  { slug: 'timetable-ics', name: 'Timetable to ICS', description: 'Paste a weekly timetable and export an Apple Calendar .ics file.', component: 'IcsExport', category: '09' },
 
   // 10 Design
   { slug: 'color-picker', name: 'Color Picker', description: 'Pick a color and copy HEX, RGB or HSL.', component: 'ColorPicker', category: '10' },

@@ -71,6 +71,8 @@ const keys: Record<string, string> = {
   'Compress PDF': 'ui.compressPdf',
   'Download PDF': 'ui.downloadPdf',
   'Cancel': 'ui.cancel',
+  'Load example': 'ui.loadExample',
+  'Download ICS': 'ui.downloadIcs',
   'JSON → CSV': 'ui.jsonToCsv',
   'CSV → JSON': 'ui.csvToJson',
   'JSON → YAML': 'ui.jsonToYaml',
