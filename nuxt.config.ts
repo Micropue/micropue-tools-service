@@ -52,6 +52,13 @@ export default defineNuxtConfig({
     noExternals: true
   },
 
+  // pdf-lib 由 PDF 工具按需加载；预打包可避免首次使用时触发 Vite 依赖重优化和页面刷新
+  vite: {
+    optimizeDeps: {
+      include: ['pdf-lib']
+    }
+  },
+
   devServer:{
     port: 3501,
     host:"0.0.0.0"

@@ -73,6 +73,7 @@ const keys: Record<string, string> = {
   'Cancel': 'ui.cancel',
   'Load example': 'ui.loadExample',
   'Download ICS': 'ui.downloadIcs',
+  'Create PDF': 'ui.createPdf',
   'JSON → CSV': 'ui.jsonToCsv',
   'CSV → JSON': 'ui.csvToJson',
   'JSON → YAML': 'ui.jsonToYaml',

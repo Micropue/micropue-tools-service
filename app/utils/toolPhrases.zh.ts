@@ -477,5 +477,24 @@ export const toolPhrasesZh: Record<string, string> = {
   'Choose a JPEG, PNG or WebP image to start.': '选择一张 JPEG、PNG 或 WebP 图片开始。',
   'The blurred layer keeps the original details visible; Bloom only adds the brightest areas back as a soft glow.': '模糊层保留原图细节，高光晕染只把最亮的部分作为柔光叠加回来。',
   'PNG keeps the result lossless. JPEG (95%) is smaller and still preserves most of the soft gradation.': 'PNG 无损保留结果；JPEG（95%）体积更小，也能保留大部分柔和过渡。',
-  'This image is too large to render safely in a browser canvas.': '图片太大，无法在浏览器画布中安全处理。'
+  'This image is too large to render safely in a browser canvas.': '图片太大，无法在浏览器画布中安全处理。',
+
+  // Images to B&W PDF
+  'Conversion': '转换方式',
+  'Grayscale': '灰度',
+  'Pure black & white': '纯黑白',
+  'Threshold': '阈值',
+  'Page size': '页面尺寸',
+  'Letter': '信纸',
+  'Fit image': '适应图片',
+  'Margin': '页边距',
+  'None (0 pt)': '无（0 pt）',
+  'Small (12 pt)': '小（12 pt）',
+  'Standard (24 pt)': '标准（24 pt）',
+  'Large (36 pt)': '大（36 pt）',
+  'first image': '第一张图片',
+  'Select one or more images. Each image becomes one page in a black-and-white PDF. Files are processed locally and never uploaded.': '选择一张或多张图片，每张图片会生成黑白 PDF 的一页。文件仅在本地处理，不会上传。',
+  'Images are written in the order listed. Use Move up / Move down to reorder; each image gets one page.': '图片按列表顺序写入 PDF，可用“上移 / 下移”调整顺序，每张图片占一页。',
+  'Grayscale keeps smooth tones. Pure black & white maps every pixel to black or white, which suits text scans.': '灰度保留平滑的明暗过渡；纯黑白会把每个像素变成黑或白，适合文字扫描件。',
+  'Transparent areas become white. Large images are scaled down to stay within browser memory limits.': '透明区域会变成白色；过大的图片会自动缩小，以控制在浏览器内存范围内。'
 }

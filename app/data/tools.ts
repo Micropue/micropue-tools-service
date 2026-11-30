@@ -162,7 +162,8 @@ export const tools: Tool[] = [
   { slug: 'token-generator', name: 'Random Token', description: 'One-off local tokens; not an authentication service.', component: 'TokenGenerator', category: '11' },
 
   // 12 PDF
-  { slug: 'pdf-compress', name: 'PDF Compressor', description: 'Shrink PDFs by resampling embedded images. Text and vectors stay sharp.', component: 'PdfCompress', category: '12' }
+  { slug: 'pdf-compress', name: 'PDF Compressor', description: 'Shrink PDFs by resampling embedded images. Text and vectors stay sharp.', component: 'PdfCompress', category: '12' },
+  { slug: 'images-to-bw-pdf', name: 'Images to B&W PDF', description: 'Combine images into a grayscale or pure black-and-white PDF.', component: 'ImagesToPdf', category: '12' }
 ]
 
 export const readyTools = tools.filter(tool => tool.component)
