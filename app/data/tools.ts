@@ -163,6 +163,7 @@ export const tools: Tool[] = [
 
   // 12 PDF
   { slug: 'pdf-compress', name: 'PDF Compressor', description: 'Shrink PDFs by resampling embedded images. Text and vectors stay sharp.', component: 'PdfCompress', category: '12' },
+  { slug: 'pdf-merge', name: 'PDF Merge', description: 'Combine multiple PDFs into one file, in the order you choose.', component: 'PdfMerge', category: '12' },
   { slug: 'images-to-bw-pdf', name: 'Images to B&W PDF', description: 'Combine images into a grayscale or pure black-and-white PDF.', component: 'ImagesToPdf', category: '12' }
 ]
 

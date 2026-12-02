@@ -206,7 +206,8 @@
     "pdf-compress": "PDF 圧縮",
     "timetable-ics": "時間割を ICS に",
     "nikon-soft": "Nikon Soft フィルター",
-    "images-to-bw-pdf": "画像を白黒 PDF に"
+    "images-to-bw-pdf": "画像を白黒 PDF に",
+    "pdf-merge": "PDF 結合"
   },
   "toolDescriptions": {
     "case-converter": "大文字、小文字、タイトルケース、文頭大文字にリアルタイム変換。",
@@ -320,7 +321,8 @@
     "pdf-compress": "埋め込み画像を再圧縮して PDF を軽くします。文字とベクターはそのまま。",
     "timetable-ics": "曜日付きの時間割を Apple カレンダー用の .ics ファイルに書き出します。",
     "nikon-soft": "ニコン風のソフトフォーカス。ブルーム、暖色、低コントラストを組み合わせます。",
-    "images-to-bw-pdf": "複数の画像をグレースケールまたは白黒の PDF にまとめます。"
+    "images-to-bw-pdf": "複数の画像をグレースケールまたは白黒の PDF にまとめます。",
+    "pdf-merge": "複数の PDF を指定した順に 1 つのファイルにまとめます。"
   },
   "wheel": {
     "entries": "抽選内容",

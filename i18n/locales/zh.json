@@ -135,7 +135,8 @@
     "cancel": "取消",
     "loadExample": "载入示例",
     "downloadIcs": "下载 ICS",
-    "createPdf": "生成 PDF"
+    "createPdf": "生成 PDF",
+    "mergePdfs": "合并 PDF"
   },
   "categories": {
     "10": "设计",
@@ -267,7 +268,8 @@
     "pdf-compress": "PDF 压缩",
     "timetable-ics": "课表转 ICS",
     "nikon-soft": "Nikon Soft 柔和滤镜",
-    "images-to-bw-pdf": "图片转黑白 PDF"
+    "images-to-bw-pdf": "图片转黑白 PDF",
+    "pdf-merge": "PDF 合并"
   },
   "toolDescriptions": {
     "case-converter": "大写、小写、标题格式和句首大写，实时转换。",
@@ -381,7 +383,8 @@
     "pdf-compress": "压缩 PDF 内嵌图片来减小体积，文字和矢量内容保持清晰。",
     "timetable-ics": "把带星期表头的课表导出为 Apple 日历 .ics 文件。",
     "nikon-soft": "模拟尼康「柔和」滤镜：柔焦、高光晕染、暖色和低对比。",
-    "images-to-bw-pdf": "把一张或多张图片合成为灰度或纯黑白的 PDF 文件。"
+    "images-to-bw-pdf": "把一张或多张图片合成为灰度或纯黑白的 PDF 文件。",
+    "pdf-merge": "按顺序把多个 PDF 合并成一个文件。"
   },
   "wheel": {
     "entries": "抽奖内容",

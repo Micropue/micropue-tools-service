@@ -496,5 +496,12 @@ export const toolPhrasesZh: Record<string, string> = {
   'Select one or more images. Each image becomes one page in a black-and-white PDF. Files are processed locally and never uploaded.': '选择一张或多张图片，每张图片会生成黑白 PDF 的一页。文件仅在本地处理，不会上传。',
   'Images are written in the order listed. Use Move up / Move down to reorder; each image gets one page.': '图片按列表顺序写入 PDF，可用“上移 / 下移”调整顺序，每张图片占一页。',
   'Grayscale keeps smooth tones. Pure black & white maps every pixel to black or white, which suits text scans.': '灰度保留平滑的明暗过渡；纯黑白会把每个像素变成黑或白，适合文字扫描件。',
-  'Transparent areas become white. Large images are scaled down to stay within browser memory limits.': '透明区域会变成白色；过大的图片会自动缩小，以控制在浏览器内存范围内。'
+  'Transparent areas become white. Large images are scaled down to stay within browser memory limits.': '透明区域会变成白色；过大的图片会自动缩小，以控制在浏览器内存范围内。',
+
+  // PDF merge
+  'Output name': '输出文件名',
+  'Select two or more PDFs. They are merged in the order listed, and every page keeps its original size and orientation. Files are processed locally.': '选择两个或更多 PDF，会按列表顺序合并，每一页保留原始尺寸和方向。文件仅在本地处理。',
+  'Encrypted PDFs must be unlocked first. Bookmarks, form fields and digital signatures are not carried over.': '加密的 PDF 需要先解除密码保护；书签、表单字段和数字签名不会保留。',
+  'Up to 50 files or 300 MB in total. Each PDF is read and copied locally in the browser.': '最多 50 个文件、总计 300 MB；每个 PDF 都在浏览器本地读取和复制。',
+  'Merge cancelled.': '已取消合并。'
 }

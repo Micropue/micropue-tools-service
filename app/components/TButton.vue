@@ -74,6 +74,7 @@ const keys: Record<string, string> = {
   'Load example': 'ui.loadExample',
   'Download ICS': 'ui.downloadIcs',
   'Create PDF': 'ui.createPdf',
+  'Merge PDFs': 'ui.mergePdfs',
   'JSON → CSV': 'ui.jsonToCsv',
   'CSV → JSON': 'ui.csvToJson',
   'JSON → YAML': 'ui.jsonToYaml',
